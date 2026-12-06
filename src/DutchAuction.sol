@@ -173,12 +173,7 @@ contract DutchAuctionHouse is Ownable2Step, Pausable, ReentrancyGuard {
 
     /// @notice Create an auction and escrow `p.amount` of the sale token from the caller.
     /// @dev Caller must have approved this contract for `p.amount` of `p.saleToken`.
-    function createAuction(CreateParams calldata p)
-        external
-        nonReentrant
-        whenNotPaused
-        returns (uint256 id)
-    {
+    function createAuction(CreateParams calldata p) external nonReentrant whenNotPaused returns (uint256 id) {
         if (address(p.saleToken) == address(0)) revert ZeroAddress();
         if (p.amount == 0) revert ZeroAmount();
         if (p.startPrice == 0 || p.endPrice > p.startPrice) revert InvalidPrices();
